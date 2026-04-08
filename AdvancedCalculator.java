@@ -22,8 +22,8 @@ public class AdvancedCalculator {
     public boolean isPrime(int number) {
         if (number <= 1) {
             return false;
-        }
-        for (int i = 2; i < Math.sqrt(number); i++) {
+        }//changed < to <=
+        for (int i = 2; i <= Math.sqrt(number); i++) {
             if (number % i == 0) {
                 return false;
             }
@@ -32,11 +32,12 @@ public class AdvancedCalculator {
     }
 
     // Calculates factorial of a number
-    public int factorial(int number) {
+    //changed int to long
+    public long  factorial(int number) {
         if (number < 0) {
             throw new IllegalArgumentException("Factorial is undefined for negative numbers");
         }
-        int result = 1;
+        long result = 1;
         // Iteratively calculates factorial in an ascending fashion
         for (int i = 1; i <= number; i++) {
             result *= i;
